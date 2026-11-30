@@ -1,0 +1,4 @@
+node_modules
+src/lib/db/*.sql
+src/lib/db/meta
+open_psql.sh
