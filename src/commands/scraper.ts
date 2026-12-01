@@ -1,8 +1,5 @@
-import { XMLParser } from "fast-xml-parser";
 import { MTGSetInput } from "../lib/db/schema";
 import { createSet } from "../lib/db/queries/sets";
-
-
 
 type SetsResponse  = {
     data: MTGSetInput[]

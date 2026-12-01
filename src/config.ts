@@ -10,10 +10,6 @@ function validateConfig(config: any) : Config {
     return JSON.parse(config) as Config;
 }
 
-function writeConfig(config: any) {
-    fs.writeFileSync(getConfigFilePath(), JSON.stringify(config, null, 2));
-}
-
 function getConfigFilePath(): string {
     const homeDir = os.homedir();
 
