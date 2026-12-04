@@ -1,0 +1,1 @@
+ALTER TABLE "cards" ALTER COLUMN "type_line" DROP NOT NULL;

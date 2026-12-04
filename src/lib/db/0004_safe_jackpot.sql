@@ -1,0 +1,1 @@
+ALTER TABLE "cards" ALTER COLUMN "collector_number" SET DATA TYPE text;

@@ -1,0 +1,1 @@
+ALTER TABLE "cards" ADD COLUMN "collector_number" integer NOT NULL;

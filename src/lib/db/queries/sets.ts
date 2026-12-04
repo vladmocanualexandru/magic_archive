@@ -1,29 +1,33 @@
 import { db } from "..";
 import { MTGSet, MTGSetInput, sets } from "../schema";
-import { eq, or, sql } from "drizzle-orm";
+import { eq, like, or, sql } from "drizzle-orm";
 
 export async function getAllSets(): Promise<MTGSet[]> {
   return (await db.select().from(sets)) as MTGSet[];
 }
 
-export async function readSetByNameOrCode(
+export async function readSetsByNameOrCode(
   nameOrCode: string,
-): Promise<MTGSet | null> {
-  const [set] = await db
+): Promise<MTGSet[]> {
+  return await db
     .select()
     .from(sets)
-    .where(or(eq(sets.name, nameOrCode), eq(sets.code, nameOrCode)));
-  return set as MTGSet | null;
+    .where(
+      or(
+        eq(sql`lower(${sets.code})`, nameOrCode.toLowerCase()),
+        like(sql`lower(${sets.name})`, `%${nameOrCode.toLowerCase()}%`),
+      ),
+    ).orderBy(sets.name);
 }
 
-type CreateSetsResult = {
+type UpsertSetsResult = {
   inserted: number;
   updated: number;
 };
 
 export async function upsertSets(
   input: MTGSetInput[],
-): Promise<CreateSetsResult> {
+): Promise<UpsertSetsResult> {
   const result = await db
     .insert(sets)
     .values(input)

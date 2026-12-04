@@ -1,15 +1,25 @@
-import { sql } from "drizzle-orm";
+import { sql, like } from "drizzle-orm";
 import { db } from "..";
-import { cards, MTGCardInput } from "../schema";
+import { cards, MTGCard, MTGCardInput } from "../schema";
 
-type CreateCardsResult = {
+export async function readCardNamesByName(
+  name: string,
+): Promise<{ name: string }[]> {
+  return await db
+    .selectDistinct({ name: cards.name })
+    .from(cards)
+    .where(like(sql`lower(${cards.name})`, `%${name.toLowerCase()}%`))
+    .orderBy(cards.name);
+}
+
+type UpsertCardsResult = {
   inserted: number;
   updated: number;
 };
 
 export async function upsertCards(
   input: MTGCardInput[],
-): Promise<CreateCardsResult> {
+): Promise<UpsertCardsResult> {
   const result = await db
     .insert(cards)
     .values(input)

@@ -1,17 +1,17 @@
 import { argv } from "process";
-import { handlerBrowseSets } from "./commands/sets";
 import {
   CommandsRegistry,
   registerCommand,
   runCommand,
 } from "./commandRegistry";
 import { handlerScrape } from "./commands/scraper";
+import { handlerFind } from "./commands/finder";
 
 async function main() {
   try {
     const commandsRegistry: CommandsRegistry = {};
 
-    registerCommand(commandsRegistry, "browseSets", handlerBrowseSets);
+    registerCommand(commandsRegistry, "find", handlerFind);
     registerCommand(commandsRegistry, "scrape", handlerScrape);
 
     const args = argv.slice(2);
