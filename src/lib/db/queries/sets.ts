@@ -6,18 +6,36 @@ export async function getAllSets(): Promise<MTGSet[]> {
   return (await db.select().from(sets)) as MTGSet[];
 }
 
-export async function readSetsByNameOrCode(
+export async function readSetNamesAndCodesByNameOrCode(
   nameOrCode: string,
-): Promise<MTGSet[]> {
+): Promise<{ name: string; code: string }[]> {
   return await db
+    .selectDistinct({ name: sets.name, code: sets.code })
+    .from(sets)
+    .where(
+      or(
+        like(sql`lower(${sets.code})`, `%${nameOrCode.toLowerCase()}%`),
+        like(sql`lower(${sets.name})`, `%${nameOrCode.toLowerCase()}%`),
+      ),
+    )
+    .orderBy(sets.name);
+}
+
+export async function readSetByNameOrCodeOrId(
+  nameOrCodeOrId: string,
+): Promise<MTGSet> {
+  const [result] = await db
     .select()
     .from(sets)
     .where(
       or(
-        eq(sql`lower(${sets.code})`, nameOrCode.toLowerCase()),
-        like(sql`lower(${sets.name})`, `%${nameOrCode.toLowerCase()}%`),
+        eq(sql`lower(${sets.code})`, nameOrCodeOrId.toLowerCase()),
+        eq(sql`lower(${sets.name})`, nameOrCodeOrId.toLowerCase()),
+        eq(sql`lower(${sets.id})`, nameOrCodeOrId.toLowerCase()),
       ),
-    ).orderBy(sets.name);
+    )
+    .limit(1);
+  return result;
 }
 
 type UpsertSetsResult = {

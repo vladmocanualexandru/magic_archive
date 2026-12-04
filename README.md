@@ -63,11 +63,20 @@ Each card references its set through a foreign key, so run `scrape sets` first.
 
 ### `find sets <filter>`
 
-Lists the sets whose code matches `<filter>` exactly or whose name contains it. Matching is case-insensitive.
+Lists the name and code of every set whose name or code contains `<filter>`, sorted by name. Matching is case-insensitive.
 
 ```sh
 npm start -- find sets modern
 npm start -- find sets M3C
+```
+
+### `find set <nameOrCodeOrId>`
+
+Prints the full database record of a single set, matched exactly (case-insensitive) by name, code or Scryfall ID.
+
+```sh
+npm start -- find set M3C
+npm start -- find set "Modern Horizons 3 Commander"
 ```
 
 ### `find cards <filter>`
@@ -76,6 +85,22 @@ Lists the distinct names of cards whose name contains `<filter>`, sorted alphabe
 
 ```sh
 npm start -- find cards "lightning bolt"
+```
+
+### `find card <nameOrIdOrOracleId>`
+
+Lists every printing of a card, matched exactly (case-insensitive) by name, Scryfall card ID or oracle ID. The first line shows the oracle ID and name, followed by each printing's card ID and collector number.
+
+```sh
+npm start -- find card "Lightning Bolt"
+```
+
+Example output:
+
+```
+<oracle_id> - Lightning Bolt
+   <card_id> <set_id> (<collector_number>)
+   <card_id> <set_id> (<collector_number>)
 ```
 
 ## Database schema
@@ -111,7 +136,7 @@ src/
 ├── commandRegistry.ts  # Simple command registry
 ├── config.ts           # Reads ~/.magic_archive.json
 ├── commands/
-│   ├── finder.ts       # The `find` command (sets, cards)
+│   ├── finder.ts       # The `find` command (sets, set, cards, card)
 │   └── scraper.ts      # The `scrape` command (sets, cards)
 └── lib/db/
     ├── index.ts        # Drizzle client
@@ -124,5 +149,5 @@ src/
 ## Formatting
 
 ```sh
-./prettier.sh
+npm run prettier
 ```
