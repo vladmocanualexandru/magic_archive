@@ -3,26 +3,26 @@ import path from "path";
 import fs from "fs";
 
 export type Config = {
-    dbUrl: string;
+  dbUrl: string;
 };
 
-function validateConfig(config: any) : Config {
-    return JSON.parse(config) as Config;
+function validateConfig(config: any): Config {
+  return JSON.parse(config) as Config;
 }
 
 function getConfigFilePath(): string {
-    const homeDir = os.homedir();
+  const homeDir = os.homedir();
 
-    return path.join(homeDir, ".magic_archive.json");
+  return path.join(homeDir, ".magic_archive.json");
 }
 
 export function readConfig(): Config {
-    const configFilePath = getConfigFilePath();
+  const configFilePath = getConfigFilePath();
 
-    if (!fs.existsSync(configFilePath)) {
-        throw new Error("Config file does not exist");
-    }
+  if (!fs.existsSync(configFilePath)) {
+    throw new Error("Config file does not exist");
+  }
 
-    const configContent = fs.readFileSync(configFilePath, "utf-8");
-    return validateConfig(configContent);
+  const configContent = fs.readFileSync(configFilePath, "utf-8");
+  return validateConfig(configContent);
 }

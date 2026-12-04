@@ -1,1 +1,0 @@
-ALTER TABLE "cards" ADD COLUMN "name" text NOT NULL;

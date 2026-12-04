@@ -1,5 +1,6 @@
 node_modules
 src/lib/db/meta
+src/lib/db/*.sql
 open_psql.sh
 downloads
 .DS_Store
